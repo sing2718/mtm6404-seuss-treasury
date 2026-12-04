@@ -1,41 +1,86 @@
 #root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
+  min-height: 100vh;
+  background-color: #fff8ee;
+  color: #292524;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background-color: #8f2d36;
+  color: white;
+  padding: 20px;
   text-align: center;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+header a {
+  color: white;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+nav a {
+  display: inline-block;
+  margin: 0 12px;
+  font-weight: bold;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+main {
+  width: 90%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 32px 0;
 }
 
-.card {
-  padding: 2em;
+main a {
+  color: #8f2d36;
 }
 
-.read-the-docs {
-  color: #888;
+h1,
+h2 {
+  line-height: 1.2;
+}
+
+p {
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px;
+}
+
+.book-card {
+  display: block;
+  padding: 16px;
+  border: 1px solid #e5d8c8;
+  border-radius: 8px;
+  background-color: white;
+  text-align: center;
+}
+
+.book-card img {
+  margin: 0 auto;
+}
+
+.book-details img {
+  max-width: 240px;
+  width: 100%;
+}
+
+blockquote {
+  margin: 0;
+  padding: 16px;
+  border-left: 4px solid #8f2d36;
+  background-color: white;
+  line-height: 1.6;
+}
+
+footer {
+  padding: 20px;
+  text-align: center;
 }

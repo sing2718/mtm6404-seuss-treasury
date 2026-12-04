@@ -1,33 +1,68 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
+import { useEffect, useState } from 'react'
+import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
 import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
+function Books() {
+  const [books, setBooks] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    fetch('https://seussology.info/api/books')
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error('Could not load books')
+        }
+
+        return response.json()
+      })
+      .then((data) => {
+        setBooks(data)
+        setLoading(false)
+      })
+      .catch(() => {
+        setError('Could not load the books. Please try refreshing.')
+        setLoading(false)
+      })
+  }, [])
 
   return (
-    <div className="App">
-      <div>
-        <a href="https://vitejs.dev" target="_blank">
-          <img src="/vite.svg" className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://reactjs.org" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <section>
+      <h1>Books</h1>
+      {loading && <p>Loading books...</p>}
+      {error && <p>{error}</p>}
+
+      <div className="book-grid">
+        {books.map((book) => (
+          <Link key={book.id} to={`/books/${book.id}`} className="book-card">
+            <img src={book.image} alt={book.title} />
+            <h2>{book.title}</h2>
+          </Link>
+        ))}
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </div>
+    </section>
+  )
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <header>
+        <p>Seuss Treasury</p>
+        <nav>
+          <Link to="/">Books</Link>
+          <Link to="/quotes">Quotes</Link>
+        </nav>
+      </header>
+
+      <main>
+        <Routes>
+          <Route path="/" element={<Books />} />
+          <Route path="/books/:id" element={<h1>Book Details</h1>} />
+          <Route path="/quotes" element={<h1>Quotes</h1>} />
+        </Routes>
+      </main>
+    </BrowserRouter>
   )
 }
 
